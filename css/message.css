@@ -1,0 +1,99 @@
+.message {
+    position: relative;
+}
+
+.contact-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* object-fit: cover; */
+    z-index: -1;
+}
+
+
+.messageContainer {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 128px;
+}
+
+.messageHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 80px 0 24px;
+}
+
+.message-h1 {
+    font-family: var(--heading-family);
+    font-size: 42px;
+    line-height: 133.8%;
+    color: var(--black);
+    font-variation-settings: "wght" 400;
+}
+
+.message-p {
+    font-size: 18px;
+    line-height: 145%;
+    color: var(--Black3);
+}
+
+
+.inquiry-form {
+    border: 1px solid var(--Divider);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 48px;
+    width: 640px;
+    margin: 0 0 80px 0 ;
+    background-color: var(--White);
+}
+
+.inquiry-form label {
+    text-transform: uppercase;
+    display: block;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.inquiry-form input,
+.inquiry-form textarea {
+    padding: 15px;
+    border: 1px solid var(--Divider);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    color: var(--Black3);
+}
+
+.inquiry-form textarea {
+    min-height: 118px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1; 
+}
+
+.inquiry-form .btn {
+  width: 156px;            
+  padding: 16px 40px;
+  border: 1px solid var(--DarkOliveGreen);
+  background: var(--DarkOliveGreen);
+  color: var(--White);
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 300;
+}
+
+.inquiry-form .btn:hover {
+  border: 1px solid var(--DarkOliveGreen);
+  background: var(--White);
+  color: var(--Black);
+  font-weight: 300;
+}

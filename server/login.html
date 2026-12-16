@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Monitoring</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="../css/demo-notice.css">
+</head>
+<body>
+    <div class="login-card">
+        <h1>RFID Attendance</h1>
+        <?php if (isset($is_invalid) && $is_invalid): ?>
+            <p class="validation r">Invalid Login</p>
+        <?php else: ?>
+            <p class="validation">Enter your Credentials</p>
+        <?php endif; ?>
+        <form class="login-form" action="#" method="POST">
+
+            <div class="input-box">
+                <div class="input-field">
+                    <input type="text" name="username" id="username" placeholder="Username"
+                        value="<?= htmlspecialchars($_POST['username'] ?? "") ?>">
+                    <i class='bx bxs-user-circle'></i>
+                </div>
+
+                <div class="input-field">
+                    <input type="password" name="password" id="password" placeholder="Password"> 
+                    <i class='bx bxs-lock-alt'></i>      
+                </div> 
+
+                <button type="submit">Log in</button>         
+                <p>Don’t have an account?<a href="signup.html"> Sign up</a></p>
+            </div>
+        </form>
+    </div>
+    <img class="bg-ceu" src="img/bg-ceu-3.png" alt="ceu background">
+    <div class="demo-notice" role="note">Portfolio demo by <a href="https://birb303.github.io/jgarcia/" target="_blank" rel="noopener noreferrer">Jairo Garcia</a>. This is not the resort's official booking site, and forms are not sent.</div>
+</body>
+</html>

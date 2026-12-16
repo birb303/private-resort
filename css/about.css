@@ -1,0 +1,81 @@
+.about {
+    min-height: 100vh;
+    background-color: var(--DarkOliveGreen);
+}
+
+.aboutContainer {
+    margin: 0 auto;
+    position: relative;
+}
+
+.aboutImg {
+    width: 100%;
+    display: block;
+}
+
+.aboutCard {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 43%);
+    background-color: var(--White); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 200px;
+    width: 1184px;
+}
+
+.abouth1 {
+    font-family: var(--heading-family);
+    font-size: 64px;
+    line-height: 133.8%;
+    color: var(--black);
+    font-variation-settings: "wght" 400;
+}
+
+.aboutp {
+    padding-top: 16px;
+    font-size: 18px;
+    line-height: 145%;
+    color: var(--Black3);
+    width: 669px;
+}
+
+.aboutSecondSection  {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 128px;
+}
+
+.aboutSecond{
+    padding: 300px 0 132px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.aboutHeading, .secondh1, .secondp {
+    color: var(--White);
+    max-width: 527px;
+}
+
+.aboutHeading {
+    font-size: 14px;
+    padding-bottom: 32px;
+}
+
+.secondh1 {
+    font-family: var(--heading-family);
+    font-size: 42px;
+    font-variation-settings: "wght" 400;
+    padding-bottom: 16px;
+}
+
+.secondp {
+    font-size: 18px;
+    line-height: 145%;
+    opacity: 75%;
+    font-weight: 300;
+}

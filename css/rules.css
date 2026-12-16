@@ -1,0 +1,90 @@
+.rules {
+    min-height: 100vh;
+    background-color: var(--Beige);
+}
+
+.rules-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 80px 128px 22px;
+    text-align: center;
+    display: flex;
+    gap: 16px;
+    flex-direction: column;
+}
+
+.rules-h1 {
+    font-size: 64px;
+    font-family: var(--heading-family);
+    font-variation-settings: "wght" 400;
+}
+
+.rules-p {
+    font-size: 18px;
+    line-height: 145%;
+    color: var(--Black3);
+}
+
+.accordion-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.accordion {
+    max-width: 820px;
+    padding-bottom: 52px;
+}
+
+.accordion .content-box {
+    border-bottom: 1px solid var(--DarkGray);
+}
+
+.accordion .content-box .label {
+    position: relative;
+    padding: 40px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.accordion .content-box .label::after {
+    content: "+";
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--Black);
+}
+
+.accordion .content-box.active .label::after {
+    content: "−";
+}
+
+.accordion .content-box .content {
+    position: relative;
+    height: 0;
+    background: transparent;
+    overflow: hidden;
+    transition: height 0.3s ease-out;
+}
+
+.accordion .content-box.active .content {
+    height: auto;
+    padding-bottom: 32px;
+}
+
+.accordion .content-box .content p {
+    color: var(--Black3);
+    line-height: 145%;
+    font-size: 18px;
+}
+
+.rates-button {
+    margin-bottom: 100px;
+}
+    

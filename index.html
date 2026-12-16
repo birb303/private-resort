@@ -5,22 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/navigation.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <title>CASA SEBASTIAN</title>
+    <link rel="stylesheet" href="css/demo-notice.css">
 </head>
 <body>
-    <section class="home">
+    <section id="home" class="home">
         <div class="headerContainer">
             <header class="header">
                <img class="logo" src= "assets/LOGO.png" alt="">
                <nav class="nav">
-                   <a href="">HOME</a>
-                   <a href="">PACKAGE RATES</a>
-                   <a href="">CONTACT US</a>
+                   <a href="index.html">HOME</a>
+                   <a href="packages.html">PACKAGE RATES</a>
+                   <a href="contact.html">CONTACT US</a>
                </nav>
-               <div><p class="bookNow"><a href="">BOOK NOW</a></p></div>
+               <div><p class="bookNow"><a href="book.html">BOOK NOW</a></p></div>
             </header>
         </div>
         <div>
@@ -41,5 +45,80 @@
             <img src="assets/home pic.png" alt="Hero Image">
         </div>  
     </section>
+    <section id="gallery" class="gallery">
+        <div class="galleryContainer">
+            <div class="imgContainer">
+                <img class="galleryImg" src="assets/gallery pic.png" alt="">
+                <div class="galleryCard">
+                    <p class="gallery-01">01 —— GALLERY</p>
+                    <h1 class="gallery-h1">Planning a getaway<br> with friends or<br> family?</h1>
+                    <p class="gallery-p">Enjoy our crystal-clear pool, cozy rooms, and<br> scenic views.</p>
+                    <p><a class="btn btn-outline" href="">LOCATION</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about"> 
+        <div class="aboutContainer">
+            <img src="assets/about 1st pic.png" alt="About" class="aboutImg">
+            <div class="aboutCard">
+                <h1 class="abouth1">About Us</h1>
+                <p class="aboutp">Our resort is the perfect place for family gatherings, reunions, birthdays, and hangouts with friends. We offer a relaxing space where you can create lasting memories with the people who matter most. Whether you're planning a simple get-together or a special celebration, we’re here to make it easy and unforgettable.</p>
+            </div>
+        </div>
+        <div class="aboutSecondSection">
+            <div class="aboutSecond">
+                <div>
+                    <p class="aboutHeading">02 —— TAKE A LOOK INSIDE</p>
+                    <h1 class="secondh1">Design for family and friends</h1>
+                    <p class="secondp">Our resort is the perfect place for family gatherings, reunions, birthdays, and hangouts with friends. We offer a relaxing space where you can create lasting memories with the people who matter most. Whether you're planning a simple get-together or a special celebration, we’re here to make it easy and unforgettable.</p>
+                </div>
+                <div>
+                    <img src="assets/about 2nd pic.png" alt="About Image" class="aboutSecondImg">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="navigation">
+        <div class="navigationContainer">
+            <div class="navImg">
+                <img src="assets/nav logo.png" alt="logo" class="logo">
+            </div>
+            <div class="navLinks">
+                <div class="pages">
+                    <h2>PAGES</h2>
+                    <div class="links">
+                        <a href="#home">HOME</a>
+                        <a href="#about">ABOUT US</a>
+                        <a href="packages.html">PACKAGE RATES</a>
+                        <a href="">BOOK NOW</a>
+                        <a href="">CONTACT US</a>
+                        <a href="">LOCATION</a>
+                        <a href="#gallery">GALLERY</a>
+                        <a href="">CALENDAR</a>
+                    </div>
+                </div>
+                <div class="contact">
+                    <h2>CONTACT US</h2>
+                    <div class="contactLinks">
+                        <a href="#location">HALANG BAGONG SILANG PLARIDEL,<br> BULACAN, PHILIPPINES</a>
+                        <a href="">SMART | 09024334024</a>
+                        <a href="">CASASEBASTIAN@GMAIL.COM</a>
+                    </div>
+                </div>
+                <div class="follow">
+                    <h2>FOLLOW US</h2>
+                    <div class="socialMedia">
+                        <a target="_blank" href="https://www.facebook.com/profile.php?id=61567332280514"><img src="assets/FacebookLogo.svg" alt="facebook"></a>
+                        <a href=""><img src="assets/InstagramLogo.svg" alt="Instagram"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <p>© 2025 | ALL RIGHTS RESERVED | Designed by BOSSING!</p>
+    </footer>
+    <div class="demo-notice" role="note">Portfolio demo by <a href="https://birb303.github.io/jgarcia/" target="_blank" rel="noopener noreferrer">Jairo Garcia</a>. This is not the resort's official booking site, and forms are not sent.</div>
 </body>
 </html>

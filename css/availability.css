@@ -1,0 +1,38 @@
+.availability {
+    margin-bottom: 140px;
+}
+
+.avail-header {
+    max-width: 1440px;
+    margin: 80px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.avail-h1 {
+    font-family: var(--heading-family);
+    font-size: 64px;
+    line-height: 133.8%;
+    color: var(--Black);
+    font-variation-settings: "wght" 400;
+}
+
+.avail-p {
+    font-size: 18px;
+    line-height: 145%;
+    color: var(--Black);
+    opacity: 75%;
+    text-align: center;
+    font-weight: 300;
+}
+
+.calendar {
+    height: 488px;
+    width: 857px;
+    margin: 56px auto;
+    border: 1px solid var(--Black);
+}
+
+

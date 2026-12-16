@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASA SEBASTIAN</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/availability.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/demo-notice.css">
+</head>
+<body>
+    <section class="availability">
+        <div class="headerContainer">
+            <header class="header">
+                <img class="logo" src= "assets/LOGO.png" alt="">
+                <nav class="nav">
+                    <a href="index.html">HOME</a>
+                    <a href="packages.html">PACKAGE RATES</a>
+                    <a href="contact.html">CONTACT US</a>
+                </nav>
+                <div><p class="bookNow"><a href="book.html">BOOK NOW</a></p></div>
+            </header>
+        </div>
+         <div class="avail-header">
+                <h1 class="avail-h1">CHECK AVAILABILITY</h1>
+                <p class="avail-p">Easily check availability for your chosen dates and secure your reservation in just a<br> few steps.</p>
+        </div>
+        <div class="calendar"></div>
+        <div class="btn-container">
+            <a class="btn btn-outline" href="">BOOK NOW</a>
+        </div>
+    </section>
+    <section class="booking">
+        <div>
+            <img class="booking-img" src="assets/booking img.png" alt="Booking image">
+        </div>
+        <div class="booking-container">
+            <div class="book-header">
+                <h1 class="book-h1">BOOKING FORM</h1>
+                <p class="book-p">Fill out the form below to reserve your stay. Please provide<br> accurate details so we can confirm your booking promptly.</p>
+            </div>
+            <form class="booking-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="YOUR FULL NAME" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="YOUR NUMBER" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="YOUR EMAIL" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="checkin">Check-In Date</label>
+                    <input type="date" id="checkin" name="checkin">
+                </div>
+
+                <div class="form-group">
+                    <label for="checkout">Check-Out Date</label>
+                    <input type="date" id="checkout" name="checkout" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Guest Number</label>
+                    <input type="number" id="guests" name="guests" placeholder="HOW MANY?" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tour">Type of Tour</label>
+                    <input type="text" id="tour" name="tour" placeholder="YOUR TOUR">
+                </div>
+
+                <div class="form-group">
+                    <label for="payment">Payment Method</label>
+                    <select id="payment" name="payment" required>
+                    <option value="" disabled selected>SELECT A METHOD</option>
+                    <option value="gcash">GCash</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-submit">PROCEED TO PAYMENT</button>
+            </form>
+        </div>
+    </section>
+    <section class="navigation">
+        <div class="navigationContainer">
+            <div class="navImg">
+                <img src="assets/nav logo.png" alt="logo" class="logo">
+            </div>
+            <div class="navLinks">
+                <div class="pages">
+                    <h2>PAGES</h2>
+                    <div class="links">
+                        <a href="#home">HOME</a>
+                        <a href="#about">ABOUT US</a>
+                        <a href="packages.html">PACKAGE RATES</a>
+                        <a href="">BOOK NOW</a>
+                        <a href="">CONTACT US</a>
+                        <a href="">LOCATION</a>
+                        <a href="#gallery">GALLERY</a>
+                        <a href="">CALENDAR</a>
+                    </div>
+                </div>
+                <div class="contact">
+                    <h2>CONTACT US</h2>
+                    <div class="contactLinks">
+                        <a href="#location">HALANG BAGONG SILANG PLARIDEL,<br> BULACAN, PHILIPPINES</a>
+                        <a href="">SMART | 09024334024</a>
+                        <a href="">CASASEBASTIAN@GMAIL.COM</a>
+                    </div>
+                </div>
+                <div class="follow">
+                    <h2>FOLLOW US</h2>
+                    <div class="socialMedia">
+                        <a target="_blank" href="https://www.facebook.com/profile.php?id=61567332280514"><img src="assets/FacebookLogo.svg" alt="facebook"></a>
+                        <a href=""><img src="assets/InstagramLogo.svg" alt="Instagram"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <p>© 2025 | ALL RIGHTS RESERVED | Designed by BOSSING!</p>
+    </footer>
+    <div class="demo-notice" role="note">Portfolio demo by <a href="https://birb303.github.io/jgarcia/" target="_blank" rel="noopener noreferrer">Jairo Garcia</a>. This is not the resort's official booking site, and forms are not sent.</div>
+</body>
+</html>

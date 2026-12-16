@@ -1,0 +1,42 @@
+.location-section {
+    height: 100vh;
+    background-color: var(--Beige);
+    position: relative;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.location-h1-p {
+    padding: 74px 0 0;
+    display: flex;
+    gap: 16px;
+    flex-direction: column;
+    text-align: center;
+}
+
+
+.location-h1 {
+    font-size: 64px;
+    font-family: var(--heading-family);
+    font-variation-settings: "wght" 400;
+}
+
+.location-p {
+    font-size: 18px;
+    line-height: 145%;
+    color: var(--Black3);
+}
+
+.location-map {
+    padding-top: 56px;
+    display: flex;
+    justify-content: center;
+}
+
+.location-img {
+    position: absolute;
+    height: auto;
+    z-index: -1;
+    width: 100%;
+    top: 418px;
+}

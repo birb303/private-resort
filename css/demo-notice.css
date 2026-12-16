@@ -1,0 +1,18 @@
+/* Portfolio demo notice: keeps visitors from mistaking this for the resort's official booking site */
+.demo-notice {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9999;
+    max-width: 320px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(42, 42, 42, 0.92);
+    color: #FFFFFF;
+    font-family: 'Mulish', sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.demo-notice * { color: #FFFFFF; }
+.demo-notice a { text-decoration: underline; }
