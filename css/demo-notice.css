@@ -16,3 +16,12 @@
 }
 .demo-notice * { color: #FFFFFF; }
 .demo-notice a { text-decoration: underline; }
+.demo-sent {
+    grid-column: 1 / -1;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #d4edda;
+    color: #1e5631;
+    font-size: 16px;
+    line-height: 1.5;
+}

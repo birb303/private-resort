@@ -1,12 +1,18 @@
+html {
+    scroll-behavior: smooth;
+    font-size: 62.5%;
+}
+
 .rules {
     min-height: 100vh;
     background-color: var(--Beige);
+    padding-bottom: 50px;
 }
 
 .rules-container {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 80px 128px 22px;
+    padding: 80px calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem)) 24px; 
     text-align: center;
     display: flex;
     gap: 16px;
@@ -32,9 +38,11 @@
     justify-content: center;
     flex-direction: column;
     align-items: center;
+    padding: 0 calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem));
 }
 
 .accordion {
+    width: 100%;
     max-width: 820px;
     padding-bottom: 52px;
 }
@@ -49,9 +57,17 @@
     cursor: pointer;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: center; 
+    gap: 20px; 
     font-size: 20px;
     font-weight: bold;
+    text-align: left;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.accordion .content-box .label:hover {
+    color: var(--Black3);
 }
 
 .accordion .content-box .label::after {
@@ -59,10 +75,13 @@
     font-size: 24px;
     font-weight: bold;
     color: var(--Black);
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
 }
 
 .accordion .content-box.active .label::after {
     content: "−";
+    transform: rotate(180deg);
 }
 
 .accordion .content-box .content {
@@ -74,7 +93,6 @@
 }
 
 .accordion .content-box.active .content {
-    height: auto;
     padding-bottom: 32px;
 }
 
@@ -82,9 +100,67 @@
     color: var(--Black3);
     line-height: 145%;
     font-size: 18px;
+    margin: 0;
 }
 
-.rates-button {
-    margin-bottom: 100px;
+.accordion .content-box .content p + p {
+    margin-top: 16px;
 }
+
+
+@media (max-width: 1024px) {
+    .rules-h1 {
+        font-size: calc(11.7rem - clamp(5.3rem, 9.7000rem + -4.2969vw, 6.4rem)); 
+    }
+
+    .rules-container {
+        padding: 80px calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem)) 24px;
+    }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .rules {
+        padding-bottom: 30px;
+    }
+
+    .rules-h1 {
+        font-size: calc(9rem - clamp(3.7rem, 7.8939rem + -5.4608vw, 5.3rem)); 
+    }
+
+    .rules-container {
+        padding: 80px calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem)) 0;
+    }
+
+    .accordion-container {
+        padding: calc(11.2rem - clamp(3.2rem, 15.7816rem + -16.3823vw, 8rem)) calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem)) 24px;
+    }
+
+    .accordion .content-box .label {
+        font-size: 18px;
+        padding: 30px 0;
+    }
     
+    .accordion .content-box .content p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 475px) {
+    .accordion-container {
+        padding: 40px 16px;
+    }
+
+    .accordion .content-box .label {
+        font-size: 16px;
+        padding: 20px 0;
+    }
+
+    .accordion .content-box .label::after {
+        font-size: 20px;
+    }
+
+    .accordion .content-box .content p {
+        font-size: 14px;
+    }
+}

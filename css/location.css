@@ -1,42 +1,111 @@
+html {
+    scroll-behavior: smooth;
+    font-size: 62.5%;
+}
+
 .location-section {
-    height: 100vh;
-    background-color: var(--Beige);
     position: relative;
-    z-index: -2;
+    background-color: var(--Beige);
+    /* Remove fixed 100vh so content can grow naturally on mobile */
+    min-height: 80vh; 
+    padding: 8rem 2.4rem 15rem 2.4rem; /* Extra bottom padding for the background image */
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.locationContainer {
+    width: 100%;
+    max-width: 144rem;
+    position: relative;
+    z-index: 2; /* Ensures content sits on top of the background image */
 }
 
 .location-h1-p {
-    padding: 74px 0 0;
     display: flex;
-    gap: 16px;
+    gap: 1.6rem;
     flex-direction: column;
     text-align: center;
+    margin-bottom: 5.6rem;
 }
 
-
 .location-h1 {
+    /* Responsive font size */
     font-size: 64px;
     font-family: var(--heading-family);
-    font-variation-settings: "wght" 400;
+    font-weight: 400;
+    line-height: 1.1;
 }
 
 .location-p {
-    font-size: 18px;
+    font-size: 1.8rem;
     line-height: 145%;
     color: var(--Black3);
 }
 
+/* --- Map Container Styling --- */
 .location-map {
-    padding-top: 56px;
-    display: flex;
-    justify-content: center;
+    width: 100%;
+    max-width: 94.4rem; /* Limits width on big screens */
+    margin: 0 auto;
+    
+    /* This creates a 16:9 aspect ratio box that shrinks/grows */
+    aspect-ratio: 16 / 9; 
+    background-color: #e0e0e0; /* Loading placeholder color */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
+.location-map iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+/* --- Background Image Styling --- */
 .location-img {
     position: absolute;
-    height: auto;
-    z-index: -1;
+    bottom: 0;
+    left: 0;
     width: 100%;
-    top: 418px;
+    height: auto;
+    max-height: 40rem; /* Prevents it from getting too huge */
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+
+@media (max-width: 1024px) {
+    .location-section {
+        padding: 6rem calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem)) 10rem; /* Adjusted for smaller screens */
+    }
+
+    .location-h1 {
+        font-size: calc(11.7rem - clamp(5.3rem, 9.7000rem + -4.2969vw, 6.4rem));
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .location-h1 {
+        font-size: calc(9rem - clamp(3.7rem, 7.8939rem + -5.4608vw, 5.3rem));
+    }
+
+    .location-section {
+        padding: 6rem calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem)) 10rem; 
+    }
+
+    .location-map {
+        /* Make map taller on mobile for better usability */
+        aspect-ratio: 4 / 3; 
+    }
+}
+
+@media (max-width: 475px) {
+    .location-map {
+        /* Even taller on phones so users can swipe */
+        aspect-ratio: 1 / 1; 
+    }
 }

@@ -1,5 +1,11 @@
-.navigation {
+/* Base styles (keep your existing styles above) */
+html {
+    scroll-behavior: smooth;
+    /* Set base to 62.5% so 1rem = 10px (useful for easy px→rem math) */
+    font-size: 62.5%;
+}
 
+.navigation {
 }
 
 .navigationContainer {
@@ -8,14 +14,16 @@
 }
 
 .navImg {
-    margin: 40px 128px 72px;
+    display: flex;
+    justify-content: space-between;
+    margin: 40px calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem)) 72px;
     padding-bottom: 39px;
     border-bottom: 1px solid var(--Divider);
 }
 
 .navLinks {
     display: flex;
-    margin: 0 128px 92px;
+    margin: 0 calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem)) 92px;
     gap: 70px;
 }
 
@@ -50,8 +58,11 @@
     gap: 16px;
 }
 
+
 .links a {
-    width: 145px;
+    width: fit-content; 
+    display: inline-block;
+    justify-self: start; 
 }
 
 .links a, .contactLinks a {
@@ -75,7 +86,7 @@
   content: "";
   position: absolute;
   left: 0;
-  bottom: -2px; /* just under the text */
+  bottom: -2px;
   width: 0;
   height: 2px;
   background: var(--DarkOliveGreen);
@@ -83,7 +94,7 @@
 }
 
 .navLinks a:hover::after {
-  width: 100%; /* exactly text length */
+  width: 100%;
 }
 
 .footer {
@@ -100,3 +111,144 @@
     display: inline-block;
 }
 
+.socialLinks {
+    display: none;
+    gap: 16px;
+    align-items: center;
+}
+
+
+
+@media (max-width: 1024px) {
+    .navImg {
+        margin: 40px calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem)) 72px;
+        padding-bottom: 39px;
+        border-bottom: 1px solid var(--Divider);
+    }
+
+    .navLinks {
+        display: flex;
+        margin: 0 calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem)) 92px;
+    }
+}
+
+@media (max-width: 964px)  {
+    .follow {
+        display: none;
+    }
+
+    .socialLinks {
+        display: flex;
+    }
+}
+
+/* Tablet styles (768px viewport) */
+@media (max-width: 768px) {
+    .navImg {
+        margin: 40px calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem)) 48px;
+        padding-bottom: 24px;
+    }
+
+    .navLogo {
+        width: calc(55.3rem - clamp(23rem, 47.3768rem + -31.7406vw, 32.3rem));
+        height: auto;
+    }
+
+    .navLinks {
+        flex-direction: column;
+        margin: 0 calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem)) 60px;
+        gap: 0; /* Remove gap for accordion */
+    }
+
+    /* Accordion Section Styles */
+    .pages, .contact, .follow {
+        gap: 0;
+        border-bottom: 1px solid var(--Divider);
+    }
+
+    /* Accordion Headers */
+    .pages h2, .contact h2, .follow h2 {
+        font-size: 24px;
+        padding: 20px 0;
+        border-bottom: none;
+        margin-bottom: 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.3s ease;
+        user-select: none;
+    }
+
+    .pages h2:hover, .contact h2:hover, .follow h2:hover {
+        color: var(--DarkOliveGreen);
+    }
+
+    /* Arrow Icon */
+    .pages h2::after, .contact h2::after, .follow h2::after {
+        content: "+";
+        position: absolute;
+        right: 0;
+        font-size: 28px;
+        font-weight: 300;
+        transition: transform 0.3s ease;
+    }
+
+    .pages h2.active::after, 
+    .contact h2.active::after, 
+    .follow h2.active::after {
+        content: "−";
+        transform: rotate(180deg);
+    }
+
+    /* Accordion Content */
+    .links, .contactLinks, .socialMedia {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        padding: 0;
+    }
+
+    .links.active, .contactLinks.active, .socialMedia.active {
+        max-height: 500px; /* Adjust based on content */
+        padding: 16px 0 20px 0;
+    }
+
+    .links {
+        grid-template-columns: 1fr;
+        row-gap: 12px;
+    }
+
+    .links a {
+        width: auto;
+    }
+
+    .contactLinks {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .links a, .contactLinks a {
+        font-size: 16px;
+    }
+
+    .socialMedia {
+        gap: 16px;
+    }
+
+    .socialMedia img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .socialLinks img {
+        width: calc(7.7rem - clamp(3.2rem, 6.6075rem + -4.4369vw, 4.5rem));
+        height: auto;
+    }
+
+    .footer p {
+        font-size: 14px;
+        padding: 0 20px;
+    }
+
+
+}

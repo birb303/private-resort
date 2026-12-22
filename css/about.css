@@ -1,3 +1,9 @@
+html {
+    scroll-behavior: smooth;
+    /* Set base to 62.5% so 1rem = 10px (useful for easy px→rem math) */
+    font-size: 62.5%;
+}
+
 .about {
     min-height: 100vh;
     background-color: var(--DarkOliveGreen);
@@ -6,30 +12,36 @@
 .aboutContainer {
     margin: 0 auto;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .aboutImg {
     width: 100%;
-    display: block;
+    height: calc(105.2rem - clamp(45.2rem, 96.4308rem + -35.5769vw, 60rem));
+    object-fit: cover;
 }
 
 .aboutCard {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, 43%);
-    background-color: var(--White); 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    background-color: var(--White);
+    padding: 60px 0;
+    width: calc(211.3rem - clamp(95.9rem, 163.4000rem + -46.8750vw, 115.4rem));
+    z-index: 10;
+    position: relative;
     text-align: center;
-    padding: 60px 200px;
-    width: 1184px;
+    margin: -140px; 
+}
+
+.aboutCardWidth {
+    max-width: 827px;
+    margin: 0 auto;
 }
 
 .abouth1 {
     font-family: var(--heading-family);
-    font-size: 64px;
+    font-size: calc(10.600000000000001rem - clamp(4.2rem, 11.8154rem + -5.2885vw, 6.4rem));
     line-height: 133.8%;
     color: var(--black);
     font-variation-settings: "wght" 400;
@@ -40,20 +52,25 @@
     font-size: 18px;
     line-height: 145%;
     color: var(--Black3);
-    width: 669px;
 }
 
 .aboutSecondSection  {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 0 128px;
+    padding: 0 calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem));
 }
 
 .aboutSecond{
-    padding: 300px 0 132px;
+    padding: calc(42.5rem - clamp(12.5rem, 73.0769rem + -42.0673vw, 30rem)) 0 132px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 60px;
+}
+
+.aboutpicture {
+  width: calc(105.19999999999999rem - clamp(51.3rem, 60.3000rem + -6.2500vw, 53.9rem));
+  height: auto;
 }
 
 .aboutHeading, .secondh1, .secondp {
@@ -71,6 +88,7 @@
     font-size: 42px;
     font-variation-settings: "wght" 400;
     padding-bottom: 16px;
+    pointer-events: none;
 }
 
 .secondp {
@@ -78,4 +96,91 @@
     line-height: 145%;
     opacity: 75%;
     font-weight: 300;
+    pointer-events: none;
+}
+
+/* Tablet (≤1024px) */
+@media (max-width: 1024px) {
+  .aboutCard {
+    width: calc(167.9rem - clamp(72rem, 167.6000rem + -93.3594vw, 95.9rem));
+    padding: 50px 60px;
+    margin: -170px auto 0;
+  }
+
+  .abouth1 {
+    font-size: calc(7.9rem - clamp(3.7rem, 5.7000rem + -1.9531vw, 4.2rem));
+  }
+
+  .aboutp {
+    font-size: calc(3.4000000000000004rem - clamp(1.6rem, 2.4000rem + -0.7812vw, 1.8rem));
+  }
+
+  .aboutpicture {
+    width: calc(91.3rem - clamp(40rem, 85.2000rem + -44.1406vw, 51.3rem));
+    height: auto;
+  }
+
+  .aboutSecondSection  {
+    padding: 0 calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem));
+  }
+
+  .secondh1 {
+    font-size: calc(7.9rem - clamp(3.7rem, 5.7000rem + -1.9531vw, 4.2rem));
+  }
+
+  .secondp {
+    font-size: calc(3.4000000000000004rem - clamp(1.6rem, 2.4000rem + -0.7812vw, 1.8rem));
+  }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+  .aboutCard {
+    width: calc(115rem - clamp(43rem, 119.0137rem + -98.9761vw, 72rem));
+    padding: 40px calc(10.2rem - clamp(3rem, 14.0089rem + -14.3345vw, 7.2rem));
+    margin: -170px auto 0;
+  }
+
+  .aboutSecondSection  {
+    padding: 0 calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+  }
+
+  .aboutSecond{
+    padding: 120px 0 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .aboutSecond > div:last-child {
+    align-self: center;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .aboutpicture {
+    min-width: calc(56.43rem - clamp(4.43rem, 129.1186rem + -162.3549vw, 52rem));
+    max-width: 527px;
+  }
+
+  .aboutCardWidth {
+    width: 90%;
+    margin: 0 auto;
+}
+
+}
+
+@media (max-width: 475px) {
+  .aboutCard {
+    width: calc(81.3rem - clamp(37rem, 71.6750rem + -73.0000vw, 44.3rem));
+    margin: -170px auto 0;
+  }
+
+  .aboutpicture {
+    /* min-width: 443px;
+    max-width: 527px; */
+    padding: 0 16px;
+  }
+
 }

@@ -1,3 +1,9 @@
+html {
+    scroll-behavior: smooth;
+    /* Set base to 62.5% so 1rem = 10px (useful for easy px→rem math) */
+    font-size: 62.5%;
+}
+
 .message {
     position: relative;
 }
@@ -8,13 +14,14 @@
     right: 0;
     /* object-fit: cover; */
     z-index: -1;
+    width: 49vw;
+    
 }
-
 
 .messageContainer {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 0 128px;
+    padding: 0 calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem));
 }
 
 .messageHeader {
@@ -55,6 +62,7 @@
     display: block;
     font-size: 14px;
     margin-bottom: 16px;
+    font-weight: 600;
 }
 
 .form-group {
@@ -96,4 +104,59 @@
   background: var(--White);
   color: var(--Black);
   font-weight: 300;
+}
+
+@media (max-width: 1024px) {
+
+    .messageContainer {
+        padding: 0 calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem));
+    }
+}
+
+
+@media (max-width: 991px) {
+    .contact-img {
+        display: none;
+    }
+
+    .message-h1 {
+        font-size: calc(7.9rem - clamp(3.7rem, 5.7000rem + -1.9531vw, 4.2rem));
+    }
+}
+
+@media (max-width: 768px) {
+    .messageContainer {
+        padding: 0 calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+    }
+
+    .inquiry-form {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .inquiry-form label {
+        text-transform: uppercase;
+        display: block;
+        font-size: 16px;
+    }
+
+    .message-h1 {
+        font-size: calc(6.65rem - clamp(2.95rem, 4.9159rem + -2.5597vw, 3.7rem));
+    }
+
+    .inquiry-form {
+        gap: 40px;
+        padding: calc(7.199999999999999rem - clamp(2.4rem, 8.6908rem + -8.1911vw, 4.8rem));
+    }
+}
+
+@media (max-width: 475px) {
+    .message-h1 {
+        font-size: calc(6.65rem - clamp(2.95rem, 4.9159rem + -2.5597vw, 3.7rem));
+    }
+
+    .inquiry-form {
+        gap: 24px;
+        padding: calc(7.199999999999999rem - clamp(2.4rem, 8.6908rem + -8.1911vw, 4.8rem));
+    }
 }

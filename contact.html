@@ -17,25 +17,53 @@
 <body>
     <section class="contact-section">
         <div class="headerContainer">
-            <header class="header">
-            <img class="logo" src= "assets/LOGO.png" alt="">
-            <nav class="nav">
-                <a href="index.html">HOME</a>
-                <a href="packages.html">PACKAGE RATES</a>
-                <a href="contact.html">CONTACT US</a>
-            </nav>
-            <div><p class="bookNow"><a href="book.html">BOOK NOW</a></p></div>
-            </header>
+            <div class="header-pad">
+                <header class="header fade-opacity">
+                    <img class="logo" src="assets/nav logo.png" alt="Casa Sebastian Logo">
+                    
+                    <!-- Desktop Nav -->
+                    <nav class="nav">
+                        <a href="index.html">HOME</a>
+                        <a href="packages.html">PACKAGE RATES</a>
+                        <a href="contact.html">CONTACT US</a>
+                    </nav>
+                    
+                    <!-- Desktop Book Button -->
+                    <div class="bookNow">
+                        <p><a href="book.html">BOOK NOW</a></p>
+                    </div>
+
+                    <!-- Burger Menu Button -->
+                    <button class="burger-menu" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <!-- Mobile Nav (initially hidden) -->
+                    <nav class="nav mobile-menu">
+                        <a href="index.html">HOME</a>
+                        <a href="packages.html">PACKAGE RATES</a>
+                        <a href="contact.html">CONTACT US</a>
+                        <div class="bookNow mobile-book">
+                            <p><a href="book.html">BOOK NOW</a></p>
+                        </div>
+                    </nav>
+                </header>
+            </div>
         </div>
+
+        <!-- Overlay for mobile menu -->
+        <div class="menu-overlay"></div>
         <div class="contactContainer">
-            <div class="contactHeader">
+            <div class="contactHeader fade-up">
                 <h1 class="contact-h1">Contact Us</h1>
                 <p class="contact-p">Do you have any question or want to make reservation?</p>
             </div>
-            <div class="dividerContainer">
+            <div class="dividerContainer fade-up">
                 <div class="divider"></div>
             </div>
-            <div class="infoContainer">
+            <div class="infoContainer fade-up">
                 <div class="location">
                     <img src="assets/MapPin.svg" alt="map">
                     <p>Halang Bagong Silang Plaridel,<br> Bulacan, Philippines</p>
@@ -44,31 +72,29 @@
                     <img src="assets/Phone.svg" alt="phone">
                     <div>
                         <p>SMART | 09024334024</p>
-                        <p>GLOBE | 09024334024</p>
                     </div>
                 </div>
                 <div class="email">
                     <img src="assets/Envelope.svg" alt="envelope">
-                    <p>casacebastian@gmail.com</p>
+                    <p>CASASEBASTIAN@GMAIL.COM</p>
                 </div>
             </div>
         </div>
     </section>
     <section class="message">
         <div>
-            <img class="contact-img" src="assets/contact img.png" alt="contact image">
+            <img class="contact-img fade-opacity" src="assets/contact img.png" alt="contact image">
         </div>
         <div class="messageContainer">
-            <div class="messageHeader">
+            <div class="messageHeader fade-up">
                 <h1 class="message-h1">Get in touch today</h1>
                 <p class="message-p">Have questions, send us a message we’ll<br> reply within 24 hours, guaranteed.</p>
             </div>
-            
-            <form class="inquiry-form" action="#" method="post">
+            <form class="inquiry-form fade-up" action="#" method="post" data-demo>
                 <!-- Full Name -->
                 <div class="form-group">
                     <label for="fullname">Full Name</label>
-                    <input type="text" id="fullname" name="fullname" placeholder="YOUR NAME" required>
+                    <input type="text" id="fullname" name="name" placeholder="YOUR NAME" required>
                 </div>
                 <!-- Email -->
                 <div class="form-group">
@@ -82,65 +108,71 @@
                 </div>
                 <!-- Inquiry Type -->
                 <div class="form-group">
-                    <label for="Inquiry">Inquiry Type</label>
-                    <input type="tel" id="phone" name="phone" placeholder="HOW CAN WE HELP?" required>
+                    <label for="inquiry">Inquiry Type</label>
+                    <input type="text" id="inquiry" name="subject" placeholder="HOW CAN WE HELP?" required>
                 </div>
                 <!-- Message -->
                 <div class="form-group full">
                     <label for="message">Message Us</label>
                     <textarea id="message" name="message" rows="4" placeholder="I'D LIKE TO TALK ABOUT..." required></textarea>
                 </div>
-                    <!-- Submit Button -->
+                <!-- Submit Button -->
                 <div class="form-group full">
-                    <button type="submit" class="btn">SUBMIT</button>
+                    <button type="submit" name="send" class="btn">SUBMIT</button>
                 </div>
             </form>
         </div>
     </section>
-    <section class="location-section">
-        <img src="assets/location img.png" alt="location image" class="location-img">
+    <section id="location" class="location-section">
+        <img src="assets/location img.png" alt="" class="location-img fade-opacity">
+
         <div class="locationContainer">
-            <div class="location-h1-p">
+            <div class="location-h1-p fade-up">
                 <h1 class="location-h1">Location</h1>
                 <p class="location-p">We’re easy to find and even easier to love. Plan your<br>visit today!</p>
             </div>
-            <div class="location-map">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d964.0491557923981!2d120.86503980418829!3d14.870279833165153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396535f3c580b49%3A0xe73def7122159a57!2sBagong%20Silang%2C%20Plaridel%2C%20Bulacan!5e0!3m2!1sen!2sph!4v1757084946257!5m2!1sen!2sph" width="944" height="462" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            
+            <div class="location-map fade-up">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d964.0491557923981!2d120.86503980418829!3d14.870279833165153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396535f3c580b49%3A0xe73def7122159a57!2sBagong%20Silang%2C%20Plaridel%2C%20Bulacan!5e0!3m2!1sen!2sph!4v1757084946257!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
     </section>
     <section class="navigation">
         <div class="navigationContainer">
-            <div class="navImg">
+            <div class="navImg fade-up">
                 <img src="assets/nav logo.png" alt="logo" class="logo">
+                <div class="socialLinks">
+                    <a target="_blank" href="https://www.facebook.com/profile.php?id=61567332280514"><img src="assets/FacebookLogo.svg" alt="facebook"></a>
+                    <a><img src="assets/InstagramLogo.svg" alt="Instagram"></a>
+                </div>
             </div>
             <div class="navLinks">
-                <div class="pages">
+                <div class="pages fade-up">
                     <h2>PAGES</h2>
                     <div class="links">
-                        <a href="#home">HOME</a>
-                        <a href="#about">ABOUT US</a>
+                        <a href="index.html">HOME</a>
+                        <a href="index.html#about">ABOUT US</a>
                         <a href="packages.html">PACKAGE RATES</a>
-                        <a href="">BOOK NOW</a>
-                        <a href="">CONTACT US</a>
-                        <a href="">LOCATION</a>
-                        <a href="#gallery">GALLERY</a>
-                        <a href="">CALENDAR</a>
+                        <a href="book.html#booking-form">BOOK NOW</a>
+                        <a href="contact.html">CONTACT US</a>
+                        <a href="contact.html#location">LOCATION</a>
+                        <a href="index.html#gallery">GALLERY</a>
+                        <a href="book.html">CALENDAR</a>
                     </div>
                 </div>
-                <div class="contact">
+                <div class="contact fade-up">
                     <h2>CONTACT US</h2>
                     <div class="contactLinks">
                         <a href="#location">HALANG BAGONG SILANG PLARIDEL,<br> BULACAN, PHILIPPINES</a>
-                        <a href="">SMART | 09024334024</a>
-                        <a href="">CASASEBASTIAN@GMAIL.COM</a>
+                        <a>SMART | 09024334024</a>
+                        <a>CASASEBASTIAN@GMAIL.COM</a>
                     </div>
                 </div>
-                <div class="follow">
+                <div class="follow fade-up">
                     <h2>FOLLOW US</h2>
                     <div class="socialMedia">
                         <a target="_blank" href="https://www.facebook.com/profile.php?id=61567332280514"><img src="assets/FacebookLogo.svg" alt="facebook"></a>
-                        <a href=""><img src="assets/InstagramLogo.svg" alt="Instagram"></a>
+                        <a><img src="assets/InstagramLogo.svg" alt="Instagram"></a>
                     </div>
                 </div>
             </div>
@@ -150,5 +182,9 @@
         <p>© 2025 | ALL RIGHTS RESERVED | Designed by BOSSING!</p>
     </footer>
     <div class="demo-notice" role="note">Portfolio demo by <a href="https://birb303.github.io/jgarcia/" target="_blank" rel="noopener noreferrer">Jairo Garcia</a>. This is not the resort's official booking site, and forms are not sent.</div>
+    <script src="js/demo.js"></script>
+    <script src="js/fade.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/footer.js"></script>
 </body>
 </html>

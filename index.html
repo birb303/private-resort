@@ -17,100 +17,135 @@
 <body>
     <section id="home" class="home">
         <div class="headerContainer">
-            <header class="header">
-               <img class="logo" src= "assets/LOGO.png" alt="">
-               <nav class="nav">
-                   <a href="index.html">HOME</a>
-                   <a href="packages.html">PACKAGE RATES</a>
-                   <a href="contact.html">CONTACT US</a>
-               </nav>
-               <div><p class="bookNow"><a href="book.html">BOOK NOW</a></p></div>
-            </header>
+            <div class="header-pad">
+                <header class="header fade-opacity">
+                    <img class="logo" src="assets/nav logo.png" alt="Casa Sebastian Logo">
+                    
+                    <!-- Desktop Nav -->
+                    <nav class="nav">
+                        <a href="index.html">HOME</a>
+                        <a href="packages.html">PACKAGE RATES</a>
+                        <a href="contact.html">CONTACT US</a>
+                    </nav>
+                    
+                    <!-- Desktop Book Button -->
+                    <div class="bookNow">
+                        <p><a href="book.html">BOOK NOW</a></p>
+                    </div>
+
+                    <!-- Burger Menu Button -->
+                    <button class="burger-menu" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <!-- Mobile Nav (initially hidden) -->
+                    <nav class="nav mobile-menu">
+                        <a href="index.html">HOME</a>
+                        <a href="packages.html">PACKAGE RATES</a>
+                        <a href="contact.html">CONTACT US</a>
+                        <div class="bookNow mobile-book">
+                            <p><a href="book.html">BOOK NOW</a></p>
+                        </div>
+                    </nav>
+                </header>
+            </div>
         </div>
+
+        <!-- Overlay for mobile menu -->
+        <div class="menu-overlay"></div>
+
         <div>
             <div class="heroContainer">
-                <div class="hero">
+                <div class="hero fade-up">
                     <h1 class="heroh1">Private Resort and<br> Paradise at Casa<br> Sebastian</h1>
-                    <p class="heroP">Book your exclusive stay today – perfect for family getaways, reunions, and<br> private events.</p>
+                    <p class="heroP">Book your exclusive stay today – perfect for family getaways, reunions, and private events.</p>
                     <div>
                         <div class="heroLinks">
-                            <p><a class="location" href="">LOCATION</a></p>
-                            <p><a class="book" href="">BOOK NOW</a></p>
-                        </div>                   
+                            <p><a class="location" href="contact.html#location">LOCATION</a></p>
+                            <p><a class="book" href="book.html">BOOK NOW</a></p>
+                        </div>
                     </div>
-                </div>          
+                </div>
             </div>
         </div>
         <div class="sectionImage">
-            <img src="assets/home pic.png" alt="Hero Image">
-        </div>  
+            <img class="fade-opacity" src="assets/home pic.png" alt="Hero Image">
+        </div>
     </section>
     <section id="gallery" class="gallery">
         <div class="galleryContainer">
             <div class="imgContainer">
-                <img class="galleryImg" src="assets/gallery pic.png" alt="">
-                <div class="galleryCard">
+                <img class="galleryImg fade-up" src="assets/gallery pic.png" alt="">
+                <div class="galleryCard fade-up">
                     <p class="gallery-01">01 —— GALLERY</p>
                     <h1 class="gallery-h1">Planning a getaway<br> with friends or<br> family?</h1>
                     <p class="gallery-p">Enjoy our crystal-clear pool, cozy rooms, and<br> scenic views.</p>
-                    <p><a class="btn btn-outline" href="">LOCATION</a></p>
+                    <p><a class="btn btn-outline" href="contact.html#location">LOCATION</a></p>
                 </div>
             </div>
         </div>
     </section>
     <section id="about" class="about"> 
         <div class="aboutContainer">
-            <img src="assets/about 1st pic.png" alt="About" class="aboutImg">
-            <div class="aboutCard">
-                <h1 class="abouth1">About Us</h1>
-                <p class="aboutp">Our resort is the perfect place for family gatherings, reunions, birthdays, and hangouts with friends. We offer a relaxing space where you can create lasting memories with the people who matter most. Whether you're planning a simple get-together or a special celebration, we’re here to make it easy and unforgettable.</p>
+            <img src="assets/about 1st pic.png" alt="About" class="aboutImg fade-opacity">
+            <div class="aboutCard fade-up">
+                <div class="aboutCardWidth">                    
+                    <h1 class="abouth1">About Us</h1>
+                    <p class="aboutp">Our resort is the perfect place for family gatherings, reunions, birthdays, and hangouts with friends. We offer a relaxing space where you can create lasting memories with the people who matter most. Whether you're planning a simple get-together or a special celebration, we’re here to make it easy and unforgettable.</p>
+                </div>
             </div>
         </div>
         <div class="aboutSecondSection">
             <div class="aboutSecond">
-                <div>
+                <div class="fade-up">
                     <p class="aboutHeading">02 —— TAKE A LOOK INSIDE</p>
                     <h1 class="secondh1">Design for family and friends</h1>
                     <p class="secondp">Our resort is the perfect place for family gatherings, reunions, birthdays, and hangouts with friends. We offer a relaxing space where you can create lasting memories with the people who matter most. Whether you're planning a simple get-together or a special celebration, we’re here to make it easy and unforgettable.</p>
                 </div>
                 <div>
-                    <img src="assets/about 2nd pic.png" alt="About Image" class="aboutSecondImg">
+                    <img class="fade-up aboutpicture" src="assets/about 2nd pic.png" alt="About Image" class="aboutSecondImg">
                 </div>
             </div>
         </div>
     </section>
     <section class="navigation">
         <div class="navigationContainer">
-            <div class="navImg">
-                <img src="assets/nav logo.png" alt="logo" class="logo">
+            <div class="navImg fade-up">
+                <img class="navLogo" src="assets/nav logo.png" alt="logo" class="logo">
+                <div class="socialLinks">
+                    <a target="_blank" href="https://www.facebook.com/profile.php?id=61567332280514"><img src="assets/FacebookLogo.svg" alt="facebook"></a>
+                    <a><img src="assets/InstagramLogo.svg" alt="Instagram"></a>
+                </div>
             </div>
             <div class="navLinks">
-                <div class="pages">
+                <div class="pages fade-up">
                     <h2>PAGES</h2>
                     <div class="links">
                         <a href="#home">HOME</a>
                         <a href="#about">ABOUT US</a>
                         <a href="packages.html">PACKAGE RATES</a>
-                        <a href="">BOOK NOW</a>
-                        <a href="">CONTACT US</a>
-                        <a href="">LOCATION</a>
+                        <a href="book.html#booking-form">BOOK NOW</a>
+                        <a href="contact.html">CONTACT US</a>
+                        <a href="contact.html#location">LOCATION</a>
                         <a href="#gallery">GALLERY</a>
-                        <a href="">CALENDAR</a>
+                        <a href="book.html">CALENDAR</a>
                     </div>
                 </div>
-                <div class="contact">
+                <div class="contact fade-up">
                     <h2>CONTACT US</h2>
                     <div class="contactLinks">
-                        <a href="#location">HALANG BAGONG SILANG PLARIDEL,<br> BULACAN, PHILIPPINES</a>
-                        <a href="">SMART | 09024334024</a>
-                        <a href="">CASASEBASTIAN@GMAIL.COM</a>
+                        <a href="contact.html#location">HALANG BAGONG SILANG PLARIDEL,<br> BULACAN, PHILIPPINES</a>
+                        <a>SMART | 09024334024</a>
+                        <a>CASASEBASTIAN@GMAIL.COM</a>
                     </div>
                 </div>
-                <div class="follow">
+                <div class="follow fade-up">
                     <h2>FOLLOW US</h2>
                     <div class="socialMedia">
                         <a target="_blank" href="https://www.facebook.com/profile.php?id=61567332280514"><img src="assets/FacebookLogo.svg" alt="facebook"></a>
-                        <a href=""><img src="assets/InstagramLogo.svg" alt="Instagram"></a>
+                        <a><img src="assets/InstagramLogo.svg" alt="Instagram"></a>
                     </div>
                 </div>
             </div>
@@ -120,5 +155,8 @@
         <p>© 2025 | ALL RIGHTS RESERVED | Designed by BOSSING!</p>
     </footer>
     <div class="demo-notice" role="note">Portfolio demo by <a href="https://birb303.github.io/jgarcia/" target="_blank" rel="noopener noreferrer">Jairo Garcia</a>. This is not the resort's official booking site, and forms are not sent.</div>
+    <script src="js/fade.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/footer.js"></script>
 </body>
 </html>

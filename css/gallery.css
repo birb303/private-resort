@@ -1,7 +1,13 @@
+html {
+    scroll-behavior: smooth;
+    /* Set base to 62.5% so 1rem = 10px (useful for easy px→rem math) */
+    font-size: 62.5%;
+}
+
 .gallery {
     position: relative;
     overflow: hidden;
-    height: 944px;
+    height: calc(178.8rem - clamp(84.4rem, 119.0154rem + -24.0385vw, 94.4rem));
     background-color: var(--Beige);
 }
 
@@ -11,15 +17,14 @@
 }
 
 .imgContainer {
-    margin: 180px 128px 156px;
+    margin: calc(30.1rem - clamp(12.1rem, 32.5231rem + -14.1827vw, 18rem)) calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem)) calc(27.7rem - clamp(12.1rem, 24.2154rem + -8.4135vw, 15.6rem)) ;
     position: relative;
 }
 
 .galleryImg {
-    width: 100%;
+    /* width: 100%; */
     height: auto;
-    max-width: 1082px;
-    max-height: 608px;
+    width: calc(207.4rem - clamp(99.2rem, 130.3538rem + -21.6346vw, 108.2rem));
     display: block;
 }
 
@@ -46,7 +51,7 @@
     line-height: 114%;
     color: var(--Black2);
     font-variation-settings: "wght" 400;
-    padding: 32px 80px 16px;;
+    padding: 32px 80px 16px;
 }
 
 .gallery-p {
@@ -54,6 +59,84 @@
     line-height: 145%;
     color: var(--Black3);
     padding: 0 75px 48px;
+    pointer-events: none;
 }
 
 
+@media (max-width: 1024px) { /* Changed from 102.4rem to 1024px */
+   .imgContainer {
+        margin: calc(30.1rem - clamp(12.1rem, 32.5231rem + -14.1827vw, 18rem)) 0 calc(27.7rem - clamp(12.1rem, 24.2154rem + -8.4135vw, 15.6rem)) 0;
+
+    }
+
+    .galleryCard {
+        position: absolute;
+        width: 550px;
+        height: 554px;
+        background-color: var(--White);
+        top: 4.5%;
+        right: calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem));
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 95px 0 92px 0;
+    }
+
+    .galleryImg {
+        height: 606px;
+    }
+
+    .gallery h1 {
+        font-size: calc(7.9rem - clamp(3.7rem, 5.7000rem + -1.9531vw, 4.2rem));
+    }
+
+}
+
+@media (max-width: 768px) {
+    .galleryCard {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: calc(99.3rem - clamp(44.3rem, 72.3464rem + -36.5188vw, 55rem));
+        height: 554px;
+        background-color: var(--White);
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        margin: 0 auto;
+        z-index: 1009;
+    }
+}
+
+
+@media (max-width: 475px) {
+    .galleryCard {
+        position: absolute;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        top: 15%; 
+        width: 90%; 
+        height: auto;
+        min-height: 400px;
+        padding: 40px 20px; 
+        box-sizing: border-box;
+    }
+
+    .gallery h1 {
+        padding: 20px 10px; 
+        font-size: 28px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .gallery-p {
+        padding: 0 10px 30px; 
+        font-size: 16px;
+    }
+
+    .imgContainer {
+        margin: 60px auto;
+        width: 100%;
+    }
+}

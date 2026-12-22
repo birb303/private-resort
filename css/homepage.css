@@ -1,88 +1,97 @@
+html {
+    scroll-behavior: smooth;
+    font-size: 62.5%;
+}
+
+body {
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Home Section */
 .home {
     position: relative;
     overflow: hidden;
-    height: 100vh
+    height: 100vh;
 }
 
 .sectionImage {
     position: absolute;
     top: 0;
     right: 0;
-    width: 47vw; /* Adjust width as needed */
-    height: 100vh; /* Makes image fill the vertical space */
+    width: 47vw;
+    height: 100vh;
     z-index: -1;
-    pointer-events: none; /* Optional: allows clicks to pass through */
+    pointer-events: none;
 }
 
 .sectionImage img {
     width: 100%;
-    height: 100%;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+    height: 100%;
     object-fit: cover;
     display: block;
 }
 
-
 .heroContainer {
-    max-width: 1440px;
+    max-width: 144rem;
     margin: 0 auto;
 }
 
 .hero {
     display: flex;
     flex-direction: column;
-    margin: 25px 128px;
-    padding-top: 160px;
-    gap: 24px;
+    margin: 0 calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem));
+    padding-top: 12rem;
+    gap: 2.4rem;
 }
 
 .heroh1 {
     font-family: var(--heading-family);
-    font-size: 84px;
+    font-size: calc(15.4rem - clamp(7rem, 11.8462rem + -3.3654vw, 8.4rem));
     line-height: 114%;
     font-variation-settings: "wght" 400;
-    cursor: pointer;
+    /* pointer-events: none; */
 }
 
 .heroP {
     line-height: 145%;
-    font-size: 18px;
+    font-size: 1.8rem;
     font-weight: 300;
-    cursor: pointer;
+    pointer-events: none;
+    width: 57%;
 }
 
 .heroLinks {
-    margin-top: 32px;
+    margin-top: 3.2rem;
     display: flex;
-    gap: 24px;
+    gap: 2.4rem;
 }
 
-/* Common base styles for hero links */
 .heroLinks a {
-    font-size: 20px;
+    font-size: 2rem;
     position: relative;
     display: inline-block;
-    padding: 16px 40px;
+    padding: 1.6rem 4rem;
     text-decoration: none;
-    overflow: hidden; /* keep background inside */
+    overflow: hidden;
     z-index: 1;
     transition: color 0.4s ease, border 0.4s ease;
 }
 
-/* Left-to-right background effect layer */
 .heroLinks a::before {
     content: "";
     position: absolute;
     top: 0; left: 0;
-    width: 0; /* hidden at first */
+    width: 0;
     height: 100%;
     z-index: -1;
     transition: width 0.3s ease;
 }
 
-/* First button (outlined style) */
 .heroLinks p:nth-child(1) a {
     color: var(--Black);
-    border: 1px solid var(--DarkOliveGreen);
+    border: 0.1rem solid var(--DarkOliveGreen);
 }
 
 .heroLinks p:nth-child(1) a::before {
@@ -90,7 +99,7 @@
 }
 
 .heroLinks p:nth-child(1) a:hover::before {
-    width: 100%; /* expand fill */
+    width: 100%;
 }
 
 .heroLinks p:nth-child(1) a:hover {
@@ -98,11 +107,10 @@
     border-color: var(--DarkOliveGreen);
 }
 
-/* Second button (filled style) */
 .heroLinks p:nth-child(2) a {
     color: var(--White);
-    background: var(--DarkOliveGreen); /* fallback for non-hover */
-    border: 1px solid var(--DarkOliveGreen);
+    background: var(--DarkOliveGreen);
+    border: 0.1rem solid var(--DarkOliveGreen);
 }
 
 .heroLinks p:nth-child(2) a::before {
@@ -110,7 +118,7 @@
 }
 
 .heroLinks p:nth-child(2) a:hover::before {
-    width: 100%; /* expand fill */
+    width: 100%;
 }
 
 .heroLinks p:nth-child(2) a:hover {
@@ -118,25 +126,73 @@
     border-color: var(--DarkOliveGreen);
 }
 
+@media (max-width: 1024px) {
+    .heroh1 {
+        font-size: calc(13.4rem - clamp(6.4rem, 8.8000rem + -2.3437vw, 7rem));
+    }
 
-
-
-@media (max-width: 1024px) { /* Large tablets and small desktops */
-    /* styles here */
+    .heroP {
+    font-size: calc(3.4000000000000004rem - clamp(1.6rem, 2.4000rem + -0.7812vw, 1.8rem));
+    width: 60%;
+}
 }
 
-@media (max-width: 768px) { /* Tablets */
-    /* styles here */
+@media (max-width: 768px) {
+    /* Hero section responsive */
+    .hero {
+        margin: 0 calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+        padding-top: calc(13.8rem - clamp(6.4rem, 9.0212rem + -3.4130vw, 7.4rem));
+    }
+
+    .heroh1 {
+        font-size: calc(11.3rem - clamp(4.9rem, 8.8317rem + -5.1195vw, 6.4rem));
+    }
+
+    .heroP {
+        /* font-size: 1.6rem; */
+        width: 70%;
+    }
+
+    .sectionImage {
+        width: 100%;
+        /* height: 35vh; */
+        height: 30%;
+        top: auto;
+        bottom: 0;
+    }
+
+    .heroLinks {
+        gap: 2.4rem;
+        margin-top: calc(1.2rem - clamp(0rem, 3.1454rem + -4.0956vw, 1.2rem));
+    }
+
 }
 
-@media (max-width: 640px) { /* Large phones */
-    /* styles here */
-}
 
-@media (max-width: 475px) { /* Small phones */
-    /* styles here */
-}
+@media (max-width: 475px) {
 
-@media (max-width: 390px) { /* Very small phones */
-    /* styles here */
+    .heroh1 {
+        font-size: calc(9.100000000000001rem - clamp(4.2rem, 7.5250rem + -7.0000vw, 4.9rem));
+    }
+
+    .heroLinks {
+        flex-direction: column;
+        text-align: center;
+        
+    }
+
+    .heroLinks p {
+        width: 100%;
+    }
+
+    .heroLinks a {
+        width: 100%;
+
+    }
+
+    
+    .sectionImage {
+        height: 20%;
+    }
+
 }

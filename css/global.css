@@ -24,7 +24,8 @@
 
 html {
     scroll-behavior: smooth;
-    font-size: 18px;
+    /* Set base to 62.5% so 1rem = 10px (useful for easy px→rem math) */
+    font-size: 62.5%;
 }
 
 body {
@@ -33,30 +34,42 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Header Styles */
 .headerContainer {
-    max-width: 1440px;
+    max-width: 144rem;
     margin: 0 auto;
 }
 
+.header-pad {
+    padding: 0 calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem));
+}
+
 .header {
-    margin: 25px 128px;
+    margin: 2.5rem 0 0;
     display: flex;
-    padding: 16px 24px;
+    padding: 1.6rem 2.4rem;
     justify-content: space-between;
     background-color: var(--Beige);
     align-items: center;
-    font-size: 20px;
+    font-size: 2rem;
+    position: relative;
 }
 
 .logo {
-    min-width: 249px;
-    min-height: 45.81px;
-    cursor: pointer;
+    width: 24.9rem;
+    height: auto;
+    pointer-events: none;
+    /* z-index: 1001; */
 }
 
 .nav {
     display: flex;
-    gap: 32px;
+    gap: 3.2rem;
+}
+
+/* Ensure the mobile nav is hidden on desktop by default; it is shown via media query on small screens */
+.nav.mobile-menu {
+    display: none;
 }
 
 .nav a {
@@ -72,35 +85,67 @@ body {
     position: relative;
     display: inline-block;
     text-decoration: none;
-    padding: 8px 32px;
-    border: 1px solid var(--DarkOliveGreen);
+    padding: 0.8rem 3.2rem;
+    border: 0.1rem solid var(--DarkOliveGreen);
     color: var(--Black);
-    overflow: hidden; /* so the effect stays inside */
+    overflow: hidden;
     z-index: 1;
     transition: color 0.4s ease, border 0.4s ease;
 }
 
-/* background layer */
 .bookNow a::before {
     content: "";
     position: absolute;
     top: 0; left: 0;
-    width: 0;  /* start hidden */
+    width: 0;
     height: 100%;
     background: var(--DarkOliveGreen);
-    z-index: -1; /* behind text */
+    z-index: -1;
     transition: width 0.3s ease;
 }
 
-/* hover state */
 .bookNow a:hover::before {
-    width: 100%; /* expand left → right */
+    width: 100%;
 }
 
 .bookNow a:hover {
     color: var(--White);
     border-color: var(--DarkOliveGreen);
 }
+
+/* Burger Menu Button */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    gap: 0.6rem;
+    cursor: pointer;
+    z-index: 1001;
+    background: var(--DarkOliveGreen);
+    border: none;
+    padding: 1.4rem;
+}
+
+.burger-menu span {
+    width: 2.8rem;
+    height: 0.3rem;
+    background-color: var(--White);
+    transition: all 0.3s ease;
+    display: block;
+}
+
+/* Burger animation when open */
+.burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(0.9rem, 0.9rem);
+}
+
+.burger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(0.9rem, -0.9rem);
+}
+
 
 
 
@@ -153,3 +198,250 @@ body {
     border-color: var(--DarkOliveGreen);
 }
 /* btn btn-outline or btn btn-solid */
+
+
+/* Starting hidden state */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease-out;
+}
+
+/* When it becomes visible */
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Fade-In Only (no scale, no movement) --- */
+.fade-opacity {
+    opacity: 0;
+    transition: opacity 1.2s ease-out;
+}
+
+.fade-opacity.show {
+    opacity: 1;
+}
+
+
+@media (max-width: 1024px) { /* Changed from 102.4rem to 1024px */
+    /* styles here */
+}
+
+@media (max-width: 991px) { /* Changed from 99.1rem to 1024px */
+    
+    .header-pad {
+        padding: 0;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+      /* Hide desktop nav and book button */
+    .nav,
+    .bookNow {
+        display: none;
+    }
+
+    /* Mobile menu overlay */
+    .nav.mobile-menu {
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 35rem;
+        height: 100vh;
+        background-color: var(--Beige);
+        flex-direction: column;
+        gap: 0;
+        padding: 10rem 3.2rem 3.2rem;
+        transition: right 0.4s ease;
+        z-index: 1000;
+        box-shadow: -0.5rem 0 2rem rgba(0, 0, 0, 0.1);
+    }
+
+    .nav.mobile-menu.active {
+        right: 0;
+    }
+
+    .nav.mobile-menu a {
+        padding: 2rem 0;
+        border-bottom: 0.1rem solid var(--Divider);
+        font-size: 1.8rem;
+        transition: padding-left 0.3s ease;
+    }
+
+    .nav.mobile-menu a:hover {
+        padding-left: 1rem;
+        opacity: 1;
+    }
+
+    /* Mobile book button in menu */
+    .bookNow.mobile-book {
+        display: block;
+        margin-top: 3.2rem;
+    }
+
+    .bookNow.mobile-book a {
+        width: 100%;
+        text-align: center;
+        font-size: 1.8rem;
+    }
+
+    /* Overlay backdrop */
+    .menu-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .menu-overlay.active {
+        display: block;
+        opacity: 1;
+    }
+}
+
+
+/* Tablet and below - Burger Menu */
+@media (max-width: 768px) { /* Changed from 76.8rem to 768px */
+    .header-pad {
+        padding: 0;
+    }
+
+    .header {
+        margin: 0;
+        padding: 2rem 2.4rem;
+    }
+
+    .logo {
+        min-width: 18rem;
+        min-height: auto;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    /* Hide desktop nav and book button */
+    .nav,
+    .bookNow {
+        display: none;
+    }
+
+    /* Mobile menu overlay */
+    .nav.mobile-menu {
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 35rem;
+        height: 100vh;
+        background-color: var(--Beige);
+        flex-direction: column;
+        gap: 0;
+        padding: 10rem 3.2rem 3.2rem;
+        transition: right 0.4s ease;
+        z-index: 1000;
+        box-shadow: -0.5rem 0 2rem rgba(0, 0, 0, 0.1);
+    }
+
+    .nav.mobile-menu.active {
+        right: 0;
+    }
+
+    .nav.mobile-menu a {
+        padding: 2rem 0;
+        border-bottom: 0.1rem solid var(--Divider);
+        font-size: 1.8rem;
+        transition: padding-left 0.3s ease;
+    }
+
+    .nav.mobile-menu a:hover {
+        padding-left: 1rem;
+        opacity: 1;
+    }
+
+    /* Mobile book button in menu */
+    .bookNow.mobile-book {
+        display: block;
+        margin-top: 3.2rem;
+    }
+
+    .bookNow.mobile-book a {
+        width: 100%;
+        text-align: center;
+        font-size: 1.8rem;
+    }
+
+    /* Overlay backdrop */
+    .menu-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .menu-overlay.active {
+        display: block;
+        opacity: 1;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 475px) { /* Changed from 47.5rem to 475px */
+    .header-pad {
+        padding: 0;
+    }
+
+    .header {
+        padding: 2rem 1.6rem;
+    }
+
+    .logo {
+        min-width: 14rem;
+    }
+
+    .hero {
+        margin: 2rem 2rem;
+        padding-top: 6rem;
+    }
+
+    .heroh1 {
+        font-size: 3.6rem;
+    }
+
+    .heroP br {
+        display: none;
+    }
+
+    .nav.mobile-menu {
+        width: 80%;
+        padding: 8rem 2.4rem 2.4rem;
+    }
+}
+
+/* People who turn off motion see everything right away */
+@media (prefers-reduced-motion: reduce) {
+    .fade-up,
+    .fade-opacity {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

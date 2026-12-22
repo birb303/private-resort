@@ -1,38 +1,223 @@
+html {
+    scroll-behavior: smooth;
+    font-size: 62.5%;
+}
+
 .availability {
-    margin-bottom: 140px;
+    padding-bottom: calc(14rem - clamp(4rem, 24.7692rem + -14.4231vw, 10rem)); 
+    padding-left: 3.2rem;
+    padding-right: 3.2rem;
 }
 
 .avail-header {
-    max-width: 1440px;
-    margin: 80px auto 0;
+    max-width: 144rem;
+    margin: 6rem auto 4rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 1.6rem;
+    text-align: center;
 }
 
 .avail-h1 {
     font-family: var(--heading-family);
     font-size: 64px;
-    line-height: 133.8%;
+    line-height: 1.2;
     color: var(--Black);
-    font-variation-settings: "wght" 400;
+    font-weight: 400;
 }
 
 .avail-p {
-    font-size: 18px;
-    line-height: 145%;
+    font-size: 1.8rem;
+    line-height: 1.5;
     color: var(--Black);
-    opacity: 75%;
-    text-align: center;
+    opacity: 0.75;
     font-weight: 300;
+    padding: 0 1.6rem;
 }
 
-.calendar {
-    height: 488px;
-    width: 857px;
-    margin: 56px auto;
-    border: 1px solid var(--Black);
+.calendar-container {
+    width: 100%;
+    max-width: 85.7rem;
+    margin: 0 auto 4rem; /* Added bottom margin */
+    background: white;
+    padding: 2rem;
+    border: 1px solid #ccc;;
+    /* Prevents layout breaking on very small devices */
+    box-sizing: border-box; 
+}
+
+.calendar-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Calendar Grid Logic */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* Always 7 columns */
+    gap: 0.5rem;
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-weight: bold;
+    padding: 1rem 0.5rem;
+    background: #f8f9fa;
+    font-size: 1.4rem;
+}
+
+.calendar-day {
+    border: 1px solid #ddd;
+    padding: 0.5rem;
+    text-align: center;
+    min-height: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.calendar-day:hover { background: #f0f0f0; }
+.calendar-day.available { background: #d4edda; }
+.calendar-day.booked { background: #f8d7da; color: #721c24; cursor: not-allowed; }
+.calendar-day.blocked { background: #fff3cd; color: #856404; cursor: not-allowed; }
+.calendar-day.past { background: #e9ecef; color: #6c757d; cursor: not-allowed; }
+.calendar-day.today { border: 2px solid #007bff; }
+
+.day-number {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.day-status {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* Legend Responsive */
+.availability-legend {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.4rem;
+}
+
+.legend-color {
+    width: 2rem;
+    height: 2rem;
+}
+
+.date-error {
+    color: #dc3545;
+    font-size: 1.4rem;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+/* Navigation Buttons */
+.calendar-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.calendar-title h3 {
+    font-family: var(--heading-family);
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+    font-size: 2.4rem;
+}
+
+.nav-btn {
+    border: none;
+    padding: 0.8rem 1.6rem;
+    cursor: pointer;
+    font-size: 1.4rem;
+    background-color: #fff;
+}
+
+.nav-btn img {
+    width: 4.4rem;
+    height: auto;
+}
+
+.quick-nav-btn {
+    background: var(--DarkOliveGreen);
+    color: #fff;
+    border: none;
+    padding: 1.6rem 3.2rem;
+    font-size: 1.6rem;
 }
 
 
+@media (max-width: 1024px) {
+    
+
+    .availability {
+        padding-left:calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem));
+        padding-right: calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem));
+    }
+
+    .avail-h1 {
+        font-size: calc(11.7rem - clamp(5.3rem, 9.7000rem + -4.2969vw, 6.4rem));
+    }
+}
+
+/* --- MOBILE TWEAKS --- */
+@media (max-width: 768px) {
+    .availability {
+        padding-left: calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+        padding-right: calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+    }
+
+    .avail-h1 {
+        font-size: calc(9rem - clamp(3.7rem, 7.8939rem + -5.4608vw, 5.3rem));
+    }
+
+    .calendar-container {
+        padding: 1rem;
+    }
+
+    .calendar-day {
+        min-height: 4.5rem; /* Smaller cells */
+        padding: 0.2rem;
+    }
+
+    .day-number {
+        font-size: 1.4rem;
+    }
+
+    /* Hide the text status on mobile to save space (colors act as legend) */
+    .day-status {
+        display: none;
+    }
+    
+    .calendar-day-header {
+        font-size: 1.2rem;
+        padding: 0.5rem 0;
+        /* Optional: truncate day names (M, T, W) via JS or keep short */
+    }
+
+    .calendar-navigation {
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+
+    .calendar-title h3 {
+        font-size: 2rem;
+    }
+}

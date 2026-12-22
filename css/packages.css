@@ -1,3 +1,9 @@
+html {
+    scroll-behavior: smooth;
+    /* Set base to 62.5% so 1rem = 10px (useful for easy px→rem math) */
+    font-size: 62.5%;
+}
+
 .rate {
     height: 100vh
 }
@@ -11,7 +17,7 @@
 }
 
 .rates {
-    margin: 80px 0 48px;
+    margin: 60px 0 48px;
     text-align: center;
 }
 
@@ -41,19 +47,30 @@
 }
 
 .card {
+  transition: transform 0.3s ease-out; /* Smooth transition for the movement */
+}
+
+.card:hover {
+  transform: translateY(-15px); /* Moves the element up by 10 pixels */
+}
+
+.card {
     position: relative;  
     height: 800px;
 }
 
-.card img {
-    width: 529px;
+.card .card-package {
+    width: calc(100rem - clamp(47.1rem, 67.1769rem + -13.9423vw, 52.9rem));
+    height: 450px;
+    object-fit: cover; 
+    object-position: center;
 }
 
 .card-content {
     position: absolute;
     top: 381px;
-    content: "";
-    width: 478px;
+    /* content: ""; removed as it is invalid for standard divs */
+    width: calc(91.6rem - clamp(43.8rem, 57.6462rem + -9.6154vw, 47.8rem));
     padding: 51px 47px;
     border: 1px solid var(--DarkGray);
     background-color: var(--White);
@@ -149,4 +166,124 @@
     background: transparent;
     cursor: pointer;
     font-size: 20px;
+    display: inline-block; /* Helps with anchor tag buttons */
+    box-sizing: border-box;
+    text-decoration: none;
+    color: var(--Black);
+}
+
+
+/* FAQ Section */
+.faq {
+    background-color: var(--White);
+    padding: 80px 0 50px;
+}
+
+.faq-container {
+    text-align: center;
+    margin-bottom: 24px;
+
+}
+
+.faq-h1 {
+    font-size: 64px;
+    font-family: var(--heading-family);
+    font-variation-settings: "wght" 400;
+}
+
+.faq-p {
+    font-size: 18px;
+    color: var(--Black3);
+    margin-top: 8px;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+@media (max-width: 1024px) {
+    .faq-container {
+        margin-left: calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem));
+        margin-right: calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem));
+    }
+
+    .faq-h1 {
+       font-size: calc(11.7rem - clamp(5.3rem, 9.7000rem + -4.2969vw, 6.4rem)); 
+    }
+
+    .ratesH1 {
+       font-size: calc(11.7rem - clamp(5.3rem, 9.7000rem + -4.2969vw, 6.4rem)); 
+    }
+
+    .card-content {
+        width: 438px;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    .cards-container {
+        margin: calc(15rem - clamp(5rem, 18.1058rem + -17.0648vw, 10rem)) auto;
+    }
+
+    .faq-container {
+        margin-left: calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+        margin-right: calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+        margin-bottom: 0;
+    }
+
+    .faq-h1 {
+       font-size: calc(9rem - clamp(3.7rem, 7.8939rem + -5.4608vw, 5.3rem)); 
+    }
+
+
+    .ratesH1 {
+       font-size: calc(9rem - clamp(3.7rem, 7.8939rem + -5.4608vw, 5.3rem)); 
+    }
+
+    .card .card-package {
+        /* On tablets, allow image to shrink slightly */
+        width: calc(91.4rem - clamp(44.3rem, 51.6392rem + -9.5563vw, 47.1rem));
+    }
+}
+
+@media (max-width: 475px) { 
+    .cards-container {
+        /* Remove massive desktop padding so content fits */
+        padding: 0 2rem;
+        row-gap: 6rem;
+    }
+
+    .card {
+        /* Remove fixed height so card can grow with content */
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .card .card-package {
+        /* Image takes full width of the screen/container */
+        width: 100%;
+        height: 25rem; /* Set a fixed height for consistency */
+        object-fit: cover;
+    }
+
+    .card-content {
+        /* Switch from absolute to relative to stack below the image */
+        position: relative;
+        top: 0;
+        width: 100%; /* Full width */
+        margin-top: -2rem; /* Slight overlap for style, or 0 for clean stack */
+        box-sizing: border-box;
+        padding: 3rem 2.4rem;
+        box-shadow: none; /* Optional: remove shadow if not needed on mobile */
+    }
+
+    .title {
+        font-size: 2.4rem;
+    }
+
+    .btn {
+        font-size: 1.6rem;
+        padding: 1.4rem;
+    }
 }

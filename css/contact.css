@@ -1,3 +1,9 @@
+html {
+    scroll-behavior: smooth;
+    /* Set base to 62.5% so 1rem = 10px (useful for easy px→rem math) */
+    font-size: 62.5%;
+}
+
 .contact-section {
     /* height: 545px; */
     overflow: hidden;
@@ -39,7 +45,7 @@
 .dividerContainer {
     max-width: 1440px;
     margin: 80px auto 0; 
-    padding: 0 128px;
+    padding: 0 calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem));
 }
 
 .divider {
@@ -51,7 +57,7 @@
 .infoContainer {
     max-width: 1440px;
     margin: 40px auto 0; 
-    padding: 0 128px;
+    padding: 0 calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem));
     display: flex;
     justify-content: space-around;
 }
@@ -74,4 +80,77 @@
     color: var(--White);
     text-transform: uppercase;
     font-weight: 300;
+}
+
+@media (max-width: 1024px) {
+    .contact-h1 {
+        font-size: calc(11.7rem - clamp(5.3rem, 9.7000rem + -4.2969vw, 6.4rem));
+    }
+    .dividerContainer {
+        margin: calc(14.4rem - clamp(6.4rem, 12.8000rem + -6.2500vw, 8rem)) auto 0;
+    }
+
+    .dividerContainer {
+        max-width: 1440px;
+        padding: 0 calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem));
+    }
+
+    .infoContainer {
+        margin: 40px calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem)) 0;
+    }
+}
+
+
+@media (max-width: 991px) {
+    .infoContainer {
+        justify-content: space-between;
+    }
+
+    .location, .phone, .email {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .location p, .phone p, .email p {
+        text-align: center;
+    }
+
+    .infoContainer p {
+        font-size: calc(2.7rem - clamp(1.3rem, 1.7000rem + -0.3906vw, 1.4rem));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .contact-h1 {
+        font-size: calc(9rem - clamp(3.7rem, 7.8939rem + -5.4608vw, 5.3rem));
+    }
+    .infoContainer {
+        flex-direction: column;
+        gap: 32px;
+        justify-self: center;
+    }
+
+    .location, .phone, .email {
+        flex-direction: row;
+        gap: 24px;
+    }
+
+    .location p, .phone p, .email p {
+        text-align: start;
+    }
+
+    .infoContainer {
+        margin: 40px calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem)) 0;
+    }
+
+    .contactHeader {
+        margin: 0 calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+    }
+
+    .dividerContainer {
+        margin: calc(9.8rem - clamp(3.4rem, 11.2635rem + -10.2389vw, 6.4rem)) auto 0;
+    }
 }

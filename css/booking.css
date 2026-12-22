@@ -1,98 +1,268 @@
+html {
+    scroll-behavior: smooth;
+    font-size: 62.5%;
+}
+
 .booking {
-  position: relative;
-  height: 105vh;
-  overflow: hidden;
+    position: relative;
+    min-height: 100vh; 
+    height: auto;
+    padding-bottom: calc(12rem - clamp(4rem, 17.8462rem + -9.6154vw, 8rem));
+    padding-top: 4rem; 
+    box-sizing: border-box;
 }
 
 .booking-img {
-  position: absolute;
-  right: 0;
-  z-index: -1;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: -1;
+    height: 100%; 
+    width: calc(115.9rem - clamp(47.7rem, 118.6615rem + -49.2788vw, 68.2rem));
+    object-fit: cover; 
+    object-position: center;
 }
 
 .booking-container {
-    max-width: 1440px;
+    max-width: 144rem;
     margin: 0 auto;
+    position: relative;
+    padding: 0 3.2rem; 
+}
+
+.date-warning {
+    display: none; /* Toggled via JS */
+    background: #fff3cd;
+    color: #856404;
+    padding: 1.5rem;
+    
+    width: 100%;
+    max-width: 93.2rem;
+    margin: 0 auto 2rem; /* Center align */
+    
+    box-sizing: border-box;
+    border-radius: 4px;
 }
 
 .book-header {
-    padding: 80px 128px 56px;
+    padding: 0 0 0 4rem; 
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 1.6rem;
+}
+
+
+@media (min-width: 1025px) {
+    .book-header {
+        text-align: left;
+        padding: 8rem calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem)) 5.6rem;
+    }
+    .date-warning, .booking-form {
+        margin-left: calc(16rem - clamp(3.2rem, 36.4308rem + -23.0769vw, 12.8rem));
+        margin-right: 0; 
+    }
 }
 
 .book-h1 {
     font-family: var(--heading-family);
     font-size: 64px;
-    line-height: 133.8%;
+    line-height: 1.2;
     color: var(--Black);
-    font-variation-settings: "wght" 400;
+    font-weight: 400;
 }
 
 .book-p {
-    font-size: 18px;
-    line-height: 145%;
+    font-size: 1.8rem;
+    line-height: 1.5;
     color: var(--Black);
-    opacity: 75%;
+    opacity: 0.75;
     font-weight: 300;
 }
 
 .booking-form {
-  border: 1px solid #ccc; /* like the box in your screenshot */
-  padding: 48px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 40px; /* row gap | column gap */
-  max-width: 932px;
-  margin: 0 128px;
-  box-sizing: border-box;
-  background-color: var(--White);
+    background-color: var(--White);
+    border: 1px solid #ccc;
+    padding: 4.8rem;
+    
+    /* Grid System */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+    gap: 4rem;
+    
+    /* Responsive sizing */
+    width: 100%;
+    max-width: 93.2rem;
+    box-sizing: border-box;
 }
 
 .booking-form .form-group {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 .booking-form label {
-  font-size: 14px;
-  font-weight: 600;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-  color: var(--Black);
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+    color: var(--Black);
 }
 
 .booking-form input,
 .booking-form select,
 .booking-form textarea {
-  padding: 15px;
-  font-size: 14px;
-  border: 1px solid var(--Black);
-  outline: none;
-  transition: border-color 0.3s;
+    padding: 1.5rem;
+    font-size: 1.4rem;
+    border: 1px solid var(--Divider);
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%; /* Ensure they fill container */
+    box-sizing: border-box;
 }
 
 .booking-form input:focus,
 .booking-form select:focus,
 .booking-form textarea:focus {
-  border-color: #6b8e23; /* olive green highlight */
+    border-color: #6b8e23;
 }
 
 .booking-form .btn-submit {
-  grid-column: 1 / -1; 
-  padding: 16px 40px;
-  background-color: #6b8e23; 
-  color: white;
-  font-size: 16px;
-  font-weight: 300;
-  border: none;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: background 0.3s;
-  width: 305px;
+    grid-column: 1 / -1; /* Spans full width */
+    padding: 1.6rem 4rem;
+    background-color: #556b2f;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 300;
+    border: none;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background 0.3s;
+    width: 100%;
+    max-width: 30.5rem; /* Max width for button */
 }
 
-.booking-form .btn-submit {
-  background-color: #556b2f;
+/* --- TABLET & MOBILE --- */
+@media (max-width: 1024px) {
+    .booking-container {
+        padding: 0 calc(5.6rem - clamp(2.4rem, 5.6000rem + -3.1250vw, 3.2rem)); 
+    }
+
+    .book-h1 {
+        font-size: calc(9rem - clamp(3.7rem, 7.8939rem + -5.4608vw, 5.3rem));
+    }
+
+    .booking-img {
+        display: none; /* Hide image on smaller screens to focus on form */
+    }
+
+    .book-header {
+        padding: 0 0 4rem;
+        text-align: center;
+    }
+
+    .booking-form, .date-warning {
+        margin: 0 auto; 
+    }
+}
+
+@media (max-width: 768px) {
+    .booking-container {
+        padding: calc(4rem - clamp(1.6rem, 3.6969rem + -2.7304vw, 2.4rem));
+    }
+
+    .booking-form {
+        padding: calc(7.199999999999999rem - clamp(2.4rem, 8.6908rem + -8.1911vw, 4.8rem));
+        gap: 4rem;
+        grid-template-columns: 1fr; 
+    }
+
+    .booking-form .btn-submit {
+        max-width: 100%; 
+    }
+}
+
+@media (max-width: 475px) {
+    .boooking-h1 {
+        font-size: calc(6.65rem - clamp(2.95rem, 4.9159rem + -2.5597vw, 3.7rem));
+    }
+
+    .booking-form {
+        gap: 24px;
+        padding: calc(7.199999999999999rem - clamp(2.4rem, 8.6908rem + -8.1911vw, 4.8rem));
+    }
+}
+
+
+
+/* MODAL */
+
+.modal-overlay { 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(0,0,0,0.5); 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 1000; 
+}
+
+.modal {
+    background: #fff; 
+    padding: 20px; 
+    max-width: 480px; 
+    width: 92%; 
+    /* border-radius: 8px;  */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+    position: relative; 
+}
+
+.modal-close { 
+    position: absolute; 
+    top: 8px; 
+    right: 10px; 
+    background: none; 
+    border: none; 
+    font-size: 16px; 
+    line-height: 1; 
+    cursor: pointer; 
+}
+
+.modal h2 { 
+    margin-top: 0; 
+    font-size: 18px;
+}
+
+.modal p { 
+    font-size: 13px; 
+    margin-top: 16px;
+}    
+
+.modal-actions { 
+    margin-top: 16px;   
+    display: flex; 
+    gap: 8px; 
+    justify-content: flex-end; 
+}
+
+.btn-primary { 
+    background: #007bff; 
+    color: #fff; 
+    padding: 8px 12px; 
+    border-radius: 4px; 
+    text-decoration: none; 
+}
+
+.btn-secondary { 
+    background: #6c757d; 
+    color: #fff; 
+    padding: 8px 12px; 
+    /* border-radius: 4px;  */
+    border: none; 
+    cursor: pointer; 
+}
+
+@media (max-width:420px) { 
+    .modal { 
+        padding:16px; 
+    } 
 }
